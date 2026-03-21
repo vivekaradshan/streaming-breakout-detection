@@ -25,6 +25,8 @@ A show scoring above 75 is flagged `IS_BREAKOUT = TRUE`, with a `MOMENTUM_REASON
 
 ## Architecture
 
+![Architecture Diagram](architecture_diagram_data_flow.svg)
+
 ```
 ┌─────────────────────────────────────────────────────┐
 │              DATA INGESTION (Fivetran)               │
@@ -337,3 +339,4 @@ Never committed to git:
 | `views_pct_change` | `(views - prev) / prev × 100` | > 100% = day-over-day surge |
 | `engagement_per_1k` | `(likes + comments) × 1000 / views` | > 50 = high trailer engagement |
 | `momentum_score` | Weighted composite (30/25/20/25) | > 75 = breakout candidate |
+
