@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: reddit
+    description: "Reddit data via CSV seed load"
+    database: STREAMING_BREAKOUT_DB
+    schema: REDDIT_STREAMING_CONNECTOR
+    tables:
+      - name: REDDIT_POSTS
+      - name: REDDIT_COMMENTS
+
+  - name: tmdb
+    description: "TMDB show discovery and platform mapping via Fivetran"
+    database: STREAMING_BREAKOUT_DB
+    schema: TMDB_CONNECTOR
+    tables:
+      - name: TMDB_TRENDING_SHOWS
+      - name: TMDB_SHOW_DETAILS
+      - name: TMDB_WATCH_PROVIDERS
+
+  - name: wikipedia
+    description: "Wikipedia daily pageview counts via Fivetran"
+    database: STREAMING_BREAKOUT_DB
+    schema: WIKIPEDIA_CONNECTOR
+    tables:
+      - name: WIKI_PAGEVIEWS
+      - name: WIKI_TOP_ARTICLES
+
+  - name: youtube
+    description: "YouTube trailer stats via Fivetran"
+    database: STREAMING_BREAKOUT_DB
+    schema: YOUTUBE_CONNECTOR
+    tables:
+      - name: YOUTUBE_TRAILER_STATS
+      - name: YOUTUBE_SEARCH_RESULTS

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_reddit_posts
+    description: "Cleaned Reddit posts with discussion_intensity metric"
+
+  - name: stg_reddit_comments
+    description: "Cleaned Reddit comments — feeds Cortex SENTIMENT() in Phase 3"
+
+  - name: stg_tmdb_shows
+    description: "TMDB show details with normalized wikipedia_title for JOINs"
+
+  - name: stg_tmdb_providers
+    description: "Major streaming platform mappings (subscription only)"
+
+  - name: stg_wiki_pageviews
+    description: "Wikipedia pageviews with 7-day rolling avg and spike detection"
+
+  - name: stg_youtube_trailers
+    description: "YouTube trailer stats filtered for relevance with view velocity"
+
+  - name: show_momentum_score
+    description: "Composite momentum score combining 4 signals — the core model"
+
+  - name: platform_comparison
+    description: "Aggregated metrics by streaming platform"
+
+  - name: weekly_trending_analysis
+    description: "Time-series of Wikipedia pageviews joined with TMDB metadata"
