@@ -56,6 +56,7 @@ tmdb_base AS (
         T.PRIMARY_PLATFORM,
         T.GENRES,
         T.STATUS,
+        T.LAST_AIR_DATE,
         T.VOTE_AVERAGE,
         T.POPULARITY                         AS TMDB_POPULARITY,
         TR.TRENDING_RANK,
@@ -72,6 +73,7 @@ combined AS (
         TB.PRIMARY_PLATFORM,
         TB.GENRES,
         TB.STATUS,
+        TB.LAST_AIR_DATE,
         TB.VOTE_AVERAGE,
         TB.TMDB_POPULARITY,
         TB.TRENDING_RANK,
@@ -136,6 +138,21 @@ final AS (
             THEN TRUE
             ELSE FALSE
         END AS IS_BREAKOUT,
+
+        -- Why is this show trending?
+        CASE
+            WHEN STATUS = 'Returning Series'
+                 AND TRY_TO_DATE(LAST_AIR_DATE) >= DATEADD('month', -2, CURRENT_DATE())
+            THEN 'New episodes'
+            WHEN STATUS = 'Returning Series'
+                 AND TRY_TO_DATE(LAST_AIR_DATE) < DATEADD('month', -2, CURRENT_DATE())
+            THEN 'Anticipation/news'
+            WHEN STATUS IN ('Ended', 'Canceled')
+            THEN 'Legacy buzz'
+            WHEN STATUS = 'In Production'
+            THEN 'Pre-release hype'
+            ELSE 'Unknown'
+        END AS MOMENTUM_REASON,
 
         CURRENT_TIMESTAMP() AS CALCULATED_AT
     FROM scored
