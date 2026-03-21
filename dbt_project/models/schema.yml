@@ -7,6 +7,9 @@ models:
   - name: stg_reddit_comments
     description: "Cleaned Reddit comments — feeds Cortex SENTIMENT() in Phase 3"
 
+  - name: stg_reddit_comments_sentiment
+    description: "Deduplicated Reddit comments enriched with Snowflake Cortex sentiment scores and labels"
+
   - name: stg_tmdb_shows
     description: "TMDB show details with normalized wikipedia_title for JOINs"
 
@@ -27,3 +30,6 @@ models:
 
   - name: weekly_trending_analysis
     description: "Time-series of Wikipedia pageviews joined with TMDB metadata"
+
+  - name: subreddit_sentiment_summary
+    description: "Subreddit-level Cortex sentiment aggregation — positive/neutral/negative breakdown per platform"
