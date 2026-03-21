@@ -1,4 +1,6 @@
 # ── Secrets & API credentials ──────────────────────────────────────
+.env
+.env.*
 configuration.json
 snowflake connection
 
