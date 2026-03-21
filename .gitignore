@@ -1,0 +1,16 @@
+# ── Secrets & API credentials ──────────────────────────────────────
+configuration.json
+snowflake connection
+
+# ── Fivetran local debug output (DuckDB warehouse + state) ──────────
+files/
+
+# ── Python environment ───────────────────────────────────────────────
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# ── macOS ────────────────────────────────────────────────────────────
+.DS_Store
